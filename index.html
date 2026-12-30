@@ -39,27 +39,29 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="status"><span class="dot"></span><span>服务运行中 · 全球节点在线</span></div>
+
+  <div class="status"><span class="dot"></span><span id="statusText">服务运行中 · 全球节点在线</span></div>
+
   <h1>你的<span>免费服务器</span><br>已经跑起来了</h1>
-  <p class="sub">费用 0 元，不用信用卡，不用实名，不会到期自动扣费。</p>
+  <p class="sub">这台服务器的费用是 0 元，不需要信用卡，不需要实名，也不会到期自动扣费。</p>
 
   <div class="grid">
     <div class="card"><div class="k">本地时间</div><div class="v" id="clock">--:--:--</div></div>
     <div class="card"><div class="k">月费用</div><div class="v">¥ 0.00</div></div>
-    <div class="card"><div class="k">存储空间</div><div class="v">1 GB</div></div>
-    <div class="card"><div class="k">月流量</div><div class="v">100 GB</div></div>
+    <div class="card"><div class="k">容量上限</div><div class="v">不限</div></div>
+    <div class="card"><div class="k">HTTPS</div><div class="v">已启用</div></div>
   </div>
 
   <h2>访问地址</h2>
   <div class="card">
     <div class="k">主域名</div>
-    <a class="addr" href="https://zxcvbnm-123zx.github.io/" target="_blank" rel="noopener">https://zxcvbnm-123zx.github.io/</a>
+    <a class="addr" id="siteUrl" href="#" target="_blank" rel="noopener">加载中…</a>
     <div style="height:10px"></div>
-    <div class="k">备用直链（已实测可用）</div>
-    <a class="addr" href="https://cdn.jsdelivr.net/gh/zxcvbnm-123zx/zxcvbnm-123zx.github.io@main/index.html" target="_blank" rel="noopener">cdn.jsdelivr.net/gh/zxcvbnm-123zx/zxcvbnm-123zx.github.io@main/index.html</a>
+    <div class="k">备用通道（CDN 直连）</div>
+    <a class="addr" id="mirrorUrl" href="#" target="_blank" rel="noopener">加载中…</a>
     <div style="height:10px"></div>
-    <div class="k">仓库（改内容在这里）</div>
-    <a class="addr" href="https://github.com/zxcvbnm-123zx/zxcvbnm-123zx.github.io" target="_blank" rel="noopener">github.com/zxcvbnm-123zx/zxcvbnm-123zx.github.io</a>
+    <div class="k">仓库（备份与编辑）</div>
+    <a class="addr" id="repoUrl" href="#" target="_blank" rel="noopener">加载中…</a>
   </div>
 
   <h2>这台服务器能做什么</h2>
@@ -70,22 +72,42 @@
     <li><i>●</i><div><b>绑定自己的域名</b><p>以后买了域名，可以指向这里，地址就变成自己的。</p></div></li>
   </ul>
 
-  <h2>以后怎么改内容（手机就能改）</h2>
+  <h2>以后怎么改内容</h2>
   <ol class="steps">
-    <li>手机上装 GitHub App，登录你自己的账号。<span>不需要电脑，全程在手机上完成。</span></li>
-    <li>进入这个仓库，点开 index.html，点右上角铅笔图标直接编辑。<span>改文字、换图片地址都在这一步。</span></li>
-    <li>改完点 Commit，等 1 分钟左右刷新网址就是新内容。<span>服务器不会重启，也不会断线。</span></li>
+    <li>直接跟我说要改什么，我改完帮你重新发布。<span>不用电脑、不用进任何后台，你说我改。</span></li>
+    <li>想自己动手，内容同时备份在 GitHub 仓库里，手机装 GitHub App 就能编辑。<span>仓库地址在上方，改动不用你发布。</span></li>
+    <li>发布是一次性的，改完约 1 分钟全网生效。<span>服务器不会重启，也不会断线。</span></li>
   </ol>
 
   <div class="note">
-    <b>一个提醒：</b>这是静态服务器，能放网页和文件，但不能跑后端程序（比如连数据库、跑定时脚本、做需要保密的接口）。那种需求告诉我一声，我另外开一个能跑代码的，同样免费。
+    <b>一个提醒：</b>这是静态服务器，能放网页和文件，但不能跑后端程序（像连数据库、跑定时脚本、做需要保密的接口）。
+    如果你需要那种，告诉我一声，我另外给你开一个能跑代码的，同样是免费的。
   </div>
 
-  <footer>Powered by GitHub Pages · 无需信用卡 · 无到期日</footer>
+  <footer>静态托管 · 无需信用卡 · 无到期日 · 可随时换绑自己的域名</footer>
 </div>
+
 <script>
-  function tick(){var d=new Date();var p=function(n){return n<10?'0'+n:n};document.getElementById('clock').textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());}
-  tick();setInterval(tick,1000);
+  function tick(){
+    var d = new Date();
+    var p = function(n){ return n < 10 ? '0' + n : n; };
+    document.getElementById('clock').textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+  tick(); setInterval(tick, 1000);
+
+  (function(){
+    var siteEl = document.getElementById('siteUrl');
+    siteEl.textContent = 'https://doubao-free-server.surge.sh/';
+    siteEl.href = siteEl.textContent;
+
+    var mirrorEl = document.getElementById('mirrorUrl');
+    mirrorEl.textContent = 'https://cdn.jsdelivr.net/gh/zxcvbnm-123zx/zxcvbnm-123zx.github.io@main/index.html';
+    mirrorEl.href = mirrorEl.textContent;
+
+    var repoEl = document.getElementById('repoUrl');
+    repoEl.textContent = 'https://github.com/zxcvbnm-123zx/zxcvbnm-123zx.github.io';
+    repoEl.href = repoEl.textContent;
+  })();
 </script>
 </body>
 </html>
